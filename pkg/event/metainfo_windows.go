@@ -105,6 +105,11 @@ var table = [MaxEvent]Info{
 
 	CreateIoDevice:  {Name: "CreateIoDevice", Category: Device, Source: SecurityTelemetryLogger, Description: "Creates the I/O device object", Params: params.CreateIoDeviceDescriptor},
 	DeviceIoControl: {Name: "DeviceIoControl", Category: Device, Source: SecurityTelemetryLogger, Description: "Sends the I/O control code to the device driver", Params: params.DeviceIoControlDescriptor},
+
+	SetWinEventHook:         {Name: "SetWinEventHook", Category: Input, Source: SecurityTelemetryLogger, Description: "Installs the hook function for a range of window events", Params: params.SetWinEventHookDescriptor},
+	RegisterRawInputDevices: {Name: "RegisterRawInputDevices", Category: Input, Source: SecurityTelemetryLogger, Description: "Registers the device that supplies the raw input data", Params: params.RegisterRawInputDevicesDescriptor},
+	SetWindowsHook:          {Name: "SetWindowsHook", Category: Input, Source: SecurityTelemetryLogger, Description: "Installs the hook procedure that monitors keyboard, mouse, or window messages", Params: params.SetWindowsHookDescriptor},
+	GetAsyncKeyState:        {Name: "GetAsyncKeyState", Category: Input, Source: SecurityTelemetryLogger, Description: "Polls the state of the keyboard key", Params: params.GetAsyncKeyStateDescriptor},
 }
 
 // GetTypesInfo returns event types metadata excluding only-state events.

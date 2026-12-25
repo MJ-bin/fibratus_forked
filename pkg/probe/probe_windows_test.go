@@ -355,6 +355,18 @@ func TestInitProviders(t *testing.T) {
 			rules: []string{"evt.name = 'CreateIoDevice'"},
 			want:  []windows.GUID{etw.WindowsKernelProcessGUID, etw.AttackSurfaceMonitorGUID},
 		},
+		{
+			name: "win32k provider from config",
+			config: func(c *config.Config) {
+				c.EventSource.EnableWin32kEvents = true
+			},
+			want: []windows.GUID{etw.WindowsKernelProcessGUID, etw.Win32kGUID},
+		},
+		{
+			name:  "win32k provider from rules",
+			rules: []string{"evt.name = 'SetWindowsHook' and evt.arg[filter_type] = 'KEYBOARD_LL'"},
+			want:  []windows.GUID{etw.WindowsKernelProcessGUID, etw.Win32kGUID},
+		},
 	}
 
 	for _, tt := range tests {

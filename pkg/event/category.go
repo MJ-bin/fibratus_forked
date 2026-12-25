@@ -43,6 +43,8 @@ const (
 	Object
 	// Device is the category for I/O device events
 	Device
+	// Input is the category for window and input hooking events
+	Input
 	// Other is the category for uncategorized events
 	Other
 	MaxCategory // sentinel
@@ -75,6 +77,8 @@ func (c Category) String() string {
 		return "object"
 	case Device:
 		return "device"
+	case Input:
+		return "input"
 	case Other:
 		return "other"
 	default:
@@ -101,6 +105,7 @@ var categories = map[string]Category{
 	"memory":   Memory,
 	"object":   Object,
 	"device":   Device,
+	"input":    Input,
 	"other":    Other,
 }
 
